@@ -9,13 +9,16 @@ El APK se compila automáticamente con **GitHub Actions** cada vez que se public
 **Enlace directo a la última versión (siempre el mismo):**
 <https://github.com/andreslandines/S-Inventory/releases/latest/download/S-Inventory.apk>
 
-**QR de instalación:** escanéalo con la cámara del celular y descarga el APK.
+**QR de instalación:** escanéalo con la cámara del celular; abre la página del release y ahí descargas el APK.
 
 <img src="docs/qr-instalacion.png" alt="QR para descargar el APK de S-Inventory" width="240" />
 
-1. Escanea el QR o abre el enlace directo desde el celular.
-2. Permite la instalación desde "orígenes desconocidos" e instala el APK.
-3. También puedes ver el historial de versiones en [**Releases**](https://github.com/andreslandines/S-Inventory/releases).
+1. Escanea el QR (o abre el enlace) desde el celular.
+2. En la página del release toca el archivo `.apk` para descargarlo.
+3. Permite la instalación desde "orígenes desconocidos" e instala la app.
+
+> Descarga directa del archivo (sin pasar por la página del release):
+> <https://github.com/andreslandines/S-Inventory/releases/latest/download/S-Inventory.apk>
 
 > El APK se firma con la clave de depuración (debug). Para publicar en Play Store o actualizar sin desinstalar, se debe configurar un keystore de release.
 
