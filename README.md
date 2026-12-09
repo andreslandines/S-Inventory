@@ -2,6 +2,25 @@
 
 APLICACIÓN MÓVIL PARA GESTIONAR PRODUCTOS, FECHAS DE VENCIMIENTO Y REGISTRO DE VENTAS DE UNA TIENDA RURAL, DESARROLLADA CON UNA EXCELENTE TECNOLOGÍA
 
+## 📲 Descargar la App (Android)
+
+El APK se compila automáticamente con **GitHub Actions** cada vez que se publica una versión (tag `v*`).
+
+1. Entra a la sección [**Releases**](https://github.com/andreslandines/S-Inventory/releases).
+2. Descarga el archivo `S-Inventory-vX.Y.Z.apk` de la última versión.
+3. En el celular, permite la instalación desde "orígenes desconocidos" e instala el APK.
+
+> El APK se firma con la clave de depuración (debug). Para publicar en Play Store o actualizar sin desinstalar, se debe configurar un keystore de release.
+
+### 🚀 Publicar una nueva versión
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+GitHub compilará el APK y lo adjuntará al Release automáticamente.
+
 ## 🛠 Stack Tecnológico
 
 El proyecto utiliza una arquitectura moderna basada en un cliente móvil, un servidor backend y una base de datos en la nube, integrando las siguientes tecnologías:
