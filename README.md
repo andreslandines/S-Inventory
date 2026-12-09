@@ -6,9 +6,16 @@ APLICACIÓN MÓVIL PARA GESTIONAR PRODUCTOS, FECHAS DE VENCIMIENTO Y REGISTRO DE
 
 El APK se compila automáticamente con **GitHub Actions** cada vez que se publica una versión (tag `v*`).
 
-1. Entra a la sección [**Releases**](https://github.com/andreslandines/S-Inventory/releases).
-2. Descarga el archivo `S-Inventory-vX.Y.Z.apk` de la última versión.
-3. En el celular, permite la instalación desde "orígenes desconocidos" e instala el APK.
+**Enlace directo a la última versión (siempre el mismo):**
+<https://github.com/andreslandines/S-Inventory/releases/latest/download/S-Inventory.apk>
+
+**QR de instalación:** escanéalo con la cámara del celular y descarga el APK.
+
+<img src="docs/qr-instalacion.png" alt="QR para descargar el APK de S-Inventory" width="240" />
+
+1. Escanea el QR o abre el enlace directo desde el celular.
+2. Permite la instalación desde "orígenes desconocidos" e instala el APK.
+3. También puedes ver el historial de versiones en [**Releases**](https://github.com/andreslandines/S-Inventory/releases).
 
 > El APK se firma con la clave de depuración (debug). Para publicar en Play Store o actualizar sin desinstalar, se debe configurar un keystore de release.
 
@@ -19,7 +26,7 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-GitHub compilará el APK y lo adjuntará al Release automáticamente.
+GitHub compilará el APK y lo adjuntará al Release automáticamente. Se suben dos archivos: `S-Inventory-vX.Y.Z.apk` (histórico) y `S-Inventory.apk` (nombre fijo que usa el QR, no cambia entre versiones).
 
 ## 🛠 Stack Tecnológico
 

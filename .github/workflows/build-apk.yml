@@ -39,20 +39,28 @@ jobs:
         working-directory: frontend/s_inventory
         run: flutter build apk --release
 
-      - name: Preparar APK con nombre de versión
+      # Se publican dos nombres:
+      #   S-Inventory-vX.Y.Z.apk  -> archivo versionado (histórico)
+      #   S-Inventory.apk         -> nombre fijo, usado por el QR de instalación
+      #                              (releases/latest/download/S-Inventory.apk)
+      - name: Preparar APK
         working-directory: .
         run: |
-          NAME="S-Inventory-${GITHUB_REF_NAME:-v0.0.0}"
-          SRC="frontend/s_inventory/build/app/outputs/flutter-apk/app-release.apk"
-          DEST="frontend/s_inventory/build/app/outputs/flutter-apk/${NAME}.apk"
-          cp "$SRC" "$DEST"
-          echo "APK_PATH=$DEST" >> "$GITHUB_ENV"
+          DIR="frontend/s_inventory/build/app/outputs/flutter-apk"
+          SRC="$DIR/app-release.apk"
+          VERSION="S-Inventory-${GITHUB_REF_NAME:-v0.0.0}.apk"
+          cp "$SRC" "$DIR/$VERSION"
+          cp "$SRC" "$DIR/S-Inventory.apk"
+          echo "APK_VERSIONED=$DIR/$VERSION" >> "$GITHUB_ENV"
+          echo "APK_STABLE=$DIR/S-Inventory.apk" >> "$GITHUB_ENV"
 
       - name: Guardar APK como artefacto
         uses: actions/upload-artifact@v4
         with:
           name: S-Inventory-APK
-          path: ${{ env.APK_PATH }}
+          path: |
+            ${{ env.APK_VERSIONED }}
+            ${{ env.APK_STABLE }}
           retention-days: 30
 
       - name: Publicar Release en GitHub
@@ -61,4 +69,6 @@ jobs:
         with:
           name: S-Inventory ${{ github.ref_name }}
           generate_release_notes: true
-          files: ${{ env.APK_PATH }}
+          files: |
+            ${{ env.APK_VERSIONED }}
+            ${{ env.APK_STABLE }}
